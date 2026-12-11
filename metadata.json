@@ -1,0 +1,6 @@
+{
+  "name": "Ashayam Secret Santa 2026",
+  "description": "Spread Joy. Share Smiles. Official Christmas Secret Santa gift exchange platform for Ashayam Foundation volunteers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

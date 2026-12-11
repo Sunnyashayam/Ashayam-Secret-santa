@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-pine-950: #0B261A;
+  --color-pine-900: #113626;
+  --color-pine-800: #14422E;
+  --color-pine-700: #1C583E;
+  --color-burgundy-800: #6E1623;
+  --color-burgundy-700: #8B1E2E;
+  --color-burgundy-600: #A32638;
+  --color-gold-600: #9C732C;
+  --color-gold-500: #B5893D;
+  --color-gold-400: #CFA75E;
+  --color-ivory-50: #FAF8F4;
+  --color-ivory-100: #F3EFE8;
+  --color-ivory-200: #E5DEC9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #16221C;
+    background-color: #FAF8F4;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #14422E;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.45);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--snow-sway, 18px), 110%, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  will-change: transform, opacity;
+  animation: snowfall-drift var(--snow-duration, 12s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-particle {
+    animation: none;
+    opacity: 0.2;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
